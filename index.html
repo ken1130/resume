@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李仁凱 Ken｜後端工程師</title>
+<meta name="description" content="李仁凱（Ken），台中的後端工程師，六年經驗。主力 PHP、Laravel，做過金流微服務、運動賽事預測平台後端，以及 HTML 遊戲的 iOS／Android 上架流程。">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="李仁凱 Ken｜後端工程師">
+<meta property="og:description" content="六年後端經驗，專門處理不能出錯的地方：金流、發票、訂閱扣款和排程。">
+<meta property="og:image" content="https://ken1130.github.io/resume/assets/og.jpg">
+<meta property="og:url" content="https://ken1130.github.io/resume/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/noto-sans-tc-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="module" src="assets/js/site.js" onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="site-head">
+  <nav aria-label="頁面導覽">
+    <a class="home" href="#top">李仁凱</a>
+    <a href="#projects">專案</a>
+    <a href="#experience">經歷</a>
+    <a href="#skills">技能</a>
+    <a href="#about">關於我</a>
+    <a class="cta" href="#contact">聯絡</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="name">
+    <div class="hero-text">
+      <h1 id="name">李仁凱</h1>
+      <p class="statement">後端工程師，六年經驗。專門處理不能出錯的地方：金流、發票、訂閱扣款，還有每天自動跑的排程。</p>
+      <p class="facts">現職全富數位，人在台中。主力 PHP 8、Laravel、MySQL、Redis。</p>
+      <p class="actions"><a class="btn solid" href="mailto:kennyalien888@gmail.com">寄信給我</a><a class="btn" href="#experience">直接看經歷</a></p>
+    </div>
+    <button class="coin" id="coin" type="button" aria-label="把硬幣翻面"><span class="turn"><img src="assets/photo.jpg" alt="李仁凱抱著一隻小狗" width="480" height="480"><span class="face" aria-hidden="true">元</span></span></button>
+  </section>
+
+  <section class="wrap" id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">近期專案</h2>
+    <article class="project" id="payment-service" aria-labelledby="payment-service-title">
+      <div class="picture" aria-hidden="true"><canvas data-scene="payment"></canvas></div>
+      <div class="project-text">
+          <h3 id="payment-service-title">金流微服務</h3>
+          <p class="when">2025 年 12 月上線至今，由我獨立設計、開發、上線和維運</p>
+          <p>把綠界的一次性付款、定期定額和電子發票包成同一套 API 和 Webhook。公司多個產品線共用，不用各自串金流。</p>
+        <ul class="solved">
+          <li>
+            <h4>每日對帳，抓出 15 張不一致的發票</h4>
+            <p>會計在綠界後台作廢發票，系統收不到通知。我做了每日對帳，以綠界的狀態為準自動修正。</p>
+          </li>
+          <li>
+            <h4>連續扣款失敗 3&nbsp;次，自動暫停</h4>
+            <p>暫停時會主動通知綠界停止重試，並把失敗原因分類，產品線可以直接引導用戶換卡。</p>
+          </li>
+          <li>
+            <h4>要接下一家金流，其他程式不用動</h4>
+            <p>每家金流商都實作同一個介面。接新的只要補上那一塊。</p>
+          </li>
+        </ul>
+        <p class="tech">Laravel 11、PHP 8.2、MySQL、Redis、Queue、綠界 ECPay、電子發票</p>
+          <p><a class="btn" href="#doc=payment-service" data-doc="payment-service" data-title="金流微服務">看完整專案經歷</a></p>
+      </div>
+    </article>
+    <article class="project" id="sports-predict" aria-labelledby="sports-predict-title">
+      <div class="picture" aria-hidden="true"><canvas data-scene="sports"></canvas></div>
+      <div class="project-text">
+          <h3 id="sports-predict-title">運動賽事<wbr>預測平台</h3>
+          <p class="when">2025 年 1 月至 2026 年 6 月，負責整個後端</p>
+          <p>MLB、NBA、NFL、NHL 和足球的賽事預測平台：爬蟲資料同步、AI 推薦、預測單買賣、訂閱金流、排行榜和即時比分推播。後端有 260 多條 API 路由、65 個排程任務。</p>
+        <ul class="solved">
+          <li>
+            <h4>串關全部命中，卻被判輸</h4>
+            <p>賠率是浮點數，相乘後多出一點點誤差，比對就失準。我修正了比較方式，也把以前被誤判的訂單一起補救回來。</p>
+          </li>
+          <li>
+            <h4>扣款失敗，先給 3 天</h4>
+            <p>原本 10 分鐘就把人降回免費會員，客訴不少。改成保留權限 3 天，期間讓綠界自動重試。</p>
+          </li>
+          <li>
+            <h4>髒資料進不了 API</h4>
+            <p>爬蟲來的分數有空字串、有 null，賠率還混用美式和小數兩種格式。我在匯入時就統一整理好。</p>
+          </li>
+        </ul>
+        <p class="tech">Laravel 11、MySQL、Redis、Reverb WebSocket、Scheduler、JWT、Coze AI</p>
+          <p><a class="btn" href="#doc=sports-predict" data-doc="sports-predict" data-title="運動賽事預測平台">看完整專案經歷</a></p>
+      </div>
+    </article>
+    <article class="project" id="game-template" aria-labelledby="game-template-title">
+      <div class="picture" aria-hidden="true"><canvas data-scene="game"></canvas></div>
+      <div class="project-text">
+          <h3 id="game-template-title">HTML 遊戲上架 iOS 和 Android</h3>
+          <p class="when">2026 年 8 月至 10 月，負責架構、後端、App 外殼和出版自動化</p>
+          <p>創意部用 AI 做出 HTML 小遊戲，我接上共用後端，包成 iOS 和 Android App。5 款遊戲共用同一個後端，第一款「方塊對決」已在兩個商店上架，並更新到 1.1 版。</p>
+        <ul class="solved">
+          <li>
+            <h4>打一個標籤，就送到 TestFlight</h4>
+            <p>出版原本很花時間。現在打上版本標籤，GitLab CI 就會自動建置並送出 iOS 版。</p>
+          </li>
+          <li>
+            <h4>商店後台的表單，讓程式填</h4>
+            <p>文案、截圖、定價用腳本推送。沒有 API 的表單，就用瀏覽器自動代填。</p>
+          </li>
+          <li>
+            <h4>不寫程式的同事，也能安全地改</h4>
+            <p>我劃清各部門能改的範圍，提交前自動檢查。創意部只要有 Python 就能跑遊戲。</p>
+          </li>
+        </ul>
+        <p class="tech">Capacitor 8、Laravel、RevenueCat、AdMob、Playwright、GitLab CI、Claude Code</p>
+          <p><a class="btn" href="#doc=game-template" data-doc="game-template" data-title="HTML 遊戲上架 iOS 和 Android">看完整專案經歷</a></p>
+      </div>
+    </article>
+  </section>
+
+    <section class="wrap" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">工作經歷</h2>
+      <ol class="jobs">
+        <li>
+          <p class="when">2024/04 – 現在</p>
+          <div>
+            <h3>全富數位有限公司</h3>
+            <p class="role">後端工程師</p>
+            <p>運動賽事預測平台後端、綠界金流微服務，以及用 AI 協作流程開發 iOS／Android App，並建立自動出版流程。</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2023/03 – 2024/02</p>
+          <div>
+            <h3>哲煜科技股份有限公司</h3>
+            <p class="role">後端工程師</p>
+            <p>保險經紀人 ERP 系統，後續參與電商網站和交友軟體的 API 開發。</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2020/12 – 2023/02</p>
+          <div>
+            <h3>嵐宇科技股份有限公司</h3>
+            <p class="role">軟體工程師</p>
+            <p>一頁式、多頁式和預約型電商，以及廣告後台和內部系統開發。</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2020/04 – 2020/11</p>
+          <div>
+            <h3>久大行銷股份有限公司</h3>
+            <p class="role">網站程式設計師</p>
+            <p>套版網站，以及依客戶需求的客製專案。</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2016 – 2019</p>
+          <div>
+            <h3>東海大學</h3>
+            <p class="role">軟體工程組，大學畢業</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">技能與作品</h2>
+      <p class="daily"><span>每天在用</span>PHP 8、Laravel、MySQL、Redis、Queue／Scheduler、Docker、Git</p>
+      <div class="two">
+        <dl class="skillset">
+          <div><dt>後端</dt><dd>WebSocket（Reverb）、JWT、MariaDB、MS SQL、Python、CakePHP、Slim</dd></div>
+          <div><dt>串接過</dt><dd>綠界、藍新、LINE Pay、電子發票、Google／LINE／Facebook／Apple 登入、LINE Bot、Google Ads API、RevenueCat</dd></div>
+          <div><dt>工具與流程</dt><dd>GitLab CI、Swagger、Postman、PHPUnit</dd></div>
+          <div><dt>AI 協作開發</dt><dd>Claude Code、多 agent 分工審查、Playwright 端對端測試、RWD 檢查</dd></div>
+          <div><dt>前端與 App</dt><dd>JavaScript、Vue、jQuery、Bootstrap、Capacitor、Flutter</dd></div>
+        </dl>
+        <div>
+          <h3>參與過的線上作品</h3>
+          <ul class="works">
+            <li><a href="https://apps.apple.com/tw/app/%E6%96%B9%E5%A1%8A%E5%B0%8D%E6%B1%BA/id6808129908" target="_blank" rel="noopener">方塊對決</a><span>iOS、Android 遊戲，前端用 AI 協作</span></li>
+            <li><a href="https://apps.apple.com/tw/app/rizz-coach-tw/id6789489710" target="_blank" rel="noopener">RIZZ COACH TW</a><span>iOS、Android App，前端用 AI 協作</span></li>
+            <li><a href="https://allwin88.tw" target="_blank" rel="noopener">allwin88.tw</a><span>全部贏</span></li>
+            <li><a href="https://theppy.app/" target="_blank" rel="noopener">theppy.app</a><span>交友軟體 API</span></li>
+            <li><a href="https://lotto.easyai.tw/" target="_blank" rel="noopener">lotto.easyai.tw</a><span>樂透網站，用 AI 協作開發</span></li>
+            <li><a href="https://www.leishan.com.tw" target="_blank" rel="noopener">磊山保經</a><span>保險經紀人 ERP</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">關於我</h2>
+      <div class="about">
+        <p>我是台中人，東海大學軟體工程組畢業。個性活潑、好相處，遇到問題習慣先找人討論：溝通順了，事情通常就解決一半。</p>
+        <p>後端之外，前端和 App 我用 AI 協作開發，並用自動化測試把關，已經有三個作品上線。我也把這套流程帶進團隊，讓不寫程式的同事能一起把 HTML 小遊戲做成 App 上架。</p>
+      </div>
+      <h2 class="sub" id="values">我的做事方式</h2>
+      <ul class="values">
+        <li>
+          <h3>跟錢有關的，要對到每一筆</h3>
+          <p>金流微服務上線後，我做了發票對帳：第一次全量比對就找出 <strong>15</strong> 張狀態不一致的正式發票。串關結算的浮點數問題也一樣，修完程式之後，把以前被誤判的訂單一起修正。</p>
+        </li>
+        <li>
+          <h3>從設計到維運，整段負責</h3>
+          <p>金流微服務由我一個人設計、開發、上線和維運，現在公司多個產品線都在用。運動賽事預測平台的後端，我從開案做到上線，前後一年半。</p>
+        </li>
+        <li>
+          <h3>出了問題，先講清楚再修到底</h3>
+          <p>我寫的排程曾讓綠界後台一天多出 <strong>336</strong> 筆錯誤訊息。我從錯誤清單反推出根因，修到 <strong>0</strong> 筆，再用不帶術語的方式向產品線主管說明影響，確認沒有多開發票、帳務沒事。</p>
+        </li>
+        <li>
+          <h3>踩過的坑，寫成下一個人用得到的流程</h3>
+          <p>遊戲上架專案留下 <strong>27</strong> 份架構決策紀錄和 <strong>11</strong> 個 AI 協作流程。創意部同事不寫程式也能一起開發，送審遇過的問題都整理成文件，下一款遊戲照著走。</p>
+        </li>
+        <li>
+          <h3>後端為主，前端和 App 也能用 AI 協作做完</h3>
+          <p>樂透網站 lotto.easyai.tw、RIZZ COACH TW 和方塊對決的前端，都是我用 AI 協作開發的，三個都已經上線或上架。品質不靠感覺：我用 Playwright 跑端對端測試，再分派多個 AI agent，分別檢查使用者操作流程、各種螢幕尺寸的排版，以及前端程式碼。</p>
+        </li>
+      </ul>
+    </section>
+</main>
+
+<footer class="contact" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title"><span>有適合的職缺，</span><span>歡迎來信。</span></h2>
+  <p><a class="mail" href="mailto:kennyalien888@gmail.com">kennyalien888@gmail.com</a></p>
+  <p class="actions"><a class="btn solid" href="mailto:kennyalien888@gmail.com">寄信給我</a><button class="btn" type="button" id="copy" data-mail="kennyalien888@gmail.com">複製 Email</button></p>
+  <p class="fine"><span>© 2026 李仁凱</span><a href="#top">回到最上面</a></p>
+</footer>
+
+<dialog class="reader" id="reader" aria-labelledby="reader-title">
+  <div class="reader-bar">
+    <strong id="reader-title">專案經歷</strong>
+    <button class="btn" type="button" id="reader-close">關閉</button>
+  </div>
+  <article class="md" id="reader-body" tabindex="-1" autofocus></article>
+</dialog>
+</body>
+</html>

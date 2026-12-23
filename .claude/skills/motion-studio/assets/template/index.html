@@ -1,0 +1,99 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>film</title>
+<style>html,body{margin:0;background:#141413}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script src="lib/motion.js"></script>
+<script>
+// Render contract: the film is a pure function of time. window.seek(t) paints frame t.
+// No CSS transitions, no setTimeout, no requestAnimationFrame in render mode,
+// no state carried between frames, no Math.random (use rng(seed) from lib/motion.js).
+
+const P = new URLSearchParams(location.search);
+const W = +P.get('w') || 1080, H = +P.get('h') || 1920;
+const RENDER = P.has('render') || navigator.webdriver;
+const DUR = 9;                                       // seconds; render.mjs reads window.DUR
+window.DUR = DUR;
+
+const cv = document.getElementById('c');
+cv.width = W; cv.height = H;
+const g = cv.getContext('2d');
+
+// Layout units instead of fixed pixels, so 9:16 / 1:1 / 16:9 render from this one timeline.
+// Reframe per format with L.portrait / L.wide; never crop a 16:9 render to vertical.
+const L = { W, H, u: Math.min(W, H) / 100, cx: W / 2, cy: H / 2,
+            portrait: H > W * 1.2, wide: W > H * 1.2 };
+L.safe = { x: 8 * L.u, y: 8 * L.u };
+
+const C = { bg: '#141413', ink: '#F0EEE6', dim: '#8A877F', accent: '#D97757' };
+const FONT = { display: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+               ui: '"Helvetica Neue", Helvetica, Arial, sans-serif' };
+
+// Everything the first frame depends on. render.mjs awaits window.ready before frame 0.
+// Canvas text does not trigger @font-face loading: list every face you draw with here.
+let BEATS = null;                                    // { bpm, beats, downbeats, hits } or null
+window.ready = Promise.all([
+  fetch('beats.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    .then((b) => { BEATS = b; }),
+  // document.fonts.load(`700 100px "Inter"`),     // with @font-face url(assets/fonts/…)
+]).then(() => document.fonts.ready);
+
+const SCENES = [
+  { from: 0, to: 3, draw(t) {                        // kinetic type, words on a stagger
+      const words = ['MAKE', 'IT', 'MOVE.'], size = (L.wide ? 14 : 17) * L.u;
+      g.font = `700 ${size}px ${FONT.display}`;
+      g.textBaseline = 'alphabetic';
+      words.forEach((w, i) => {
+        const s = springP(t + 0.12 - i * 0.12, 'snappy');   // frame 0 is never empty
+        const y = L.cy - size * 0.6 + i * size * 0.95;
+        g.save();
+        g.beginPath(); g.rect(0, y - size, W, size * 1.08); g.clip();
+        g.fillStyle = i === 2 ? C.accent : C.ink;
+        g.fillText(w, L.safe.x, y + size * (1 - s));
+        g.restore();
+      });
+      const bar = springP(t - 0.7, 'default');
+      g.fillStyle = C.accent;
+      g.fillRect(L.safe.x, L.cy + size * 2.2, (W - 2 * L.safe.x) * bar, 1.2 * L.u);
+  }},
+  { from: 3, to: 6, draw(t) {                        // grid of squares on a seeded stagger
+      const r = rng(7);
+      const cols = L.portrait ? 6 : L.wide ? 10 : 6, rows = L.portrait ? 8 : L.wide ? 5 : 6;
+      const cell = 15.7 * L.u;
+      const x0 = L.cx - (cols * cell) / 2 + cell / 2, y0 = L.cy - (rows * cell) / 2 + cell / 2;
+      for (let i = 0; i < cols * rows; i++) {
+        const x = x0 + (i % cols) * cell, y = y0 + Math.floor(i / cols) * cell;
+        const s = spring(t - i * 0.03 - r() * 0.1, 260, 20);
+        const half = 5.5 * L.u * s;
+        g.fillStyle = i % 7 ? C.ink : C.accent;
+        g.fillRect(x - half, y - half, half * 2, half * 2);
+      }
+  }},
+  { from: 6, to: 9, draw(t) {                        // one container, never cut: track() per value
+      const keys = (a, b, c) => [[0, a], [0.6, b], [1.8, c]];
+      const w = track(t, keys(12 * L.u, 60 * L.u, 30 * L.u));
+      const h = track(t, keys(12 * L.u, 14 * L.u, 30 * L.u));
+      const rad = track(t, keys(6 * L.u, 3 * L.u, 15 * L.u));
+      g.fillStyle = t < 1.8 ? C.ink : C.accent;
+      g.beginPath(); g.roundRect(L.cx - w / 2, L.cy - h / 2, w, h, rad); g.fill();
+      g.globalAlpha = swapAlpha(t, 0.6, 1.8);        // label enters after the morph starts
+      g.fillStyle = C.bg; g.font = `600 ${5 * L.u}px ${FONT.ui}`;
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('Get started', L.cx, L.cy);
+      g.globalAlpha = 1; g.textAlign = 'start';
+  }},
+  // ... more scenes: one object per shot, scene-local time t starts at 0
+];
+
+function draw(t) {
+  g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
+  for (const s of SCENES) if (t >= s.from && t < s.to) s.draw(t - s.from);
+}
+window.seek = (t) => { draw(t); return true; };
+
+// Live preview in a normal browser (node render.mjs --serve); off during headless render.
+if (!RENDER) window.ready.then(() => {
+  const t0 = performance.now();
+  (function loop() { draw(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); })();
+});
+</script>

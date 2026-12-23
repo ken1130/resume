@@ -1,0 +1,9 @@
+# 只留在本機：履歷 PDF、舊版網站備份
+/reference/
+# 只留在本機：舊版首頁影片的原始碼和分鏡，新網站沒有用到
+/film/
+/docs/film/
+
+node_modules/
+.env
+.claude/settings.local.json
