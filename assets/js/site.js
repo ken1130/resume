@@ -1,13 +1,24 @@
 import { startFilm } from './film/play.js';
 
 const $ = (id) => document.getElementById(id);
-startFilm({ reduced: matchMedia('(prefers-reduced-motion: reduce)').matches });
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+startFilm({ reduced });
 
 /* ---------- the photo coin turns over when clicked ---------- */
-$('coin').addEventListener('click', () => $('coin').classList.toggle('turned'));
+const coin = $('coin'), turn = coin.firstElementChild;
+let turning = false;
+coin.addEventListener('click', async () => {
+  if (turning) return;
+  turning = true;
+  const shut = { transform: 'scaleX(0)' }, open = { transform: 'scaleX(1)' };
+  if (!reduced) await turn.animate([open, shut], { duration: 180, easing: 'ease-in' }).finished;
+  coin.classList.toggle('turned');
+  if (!reduced) await turn.animate([shut, open], { duration: 260, easing: 'ease-out' }).finished;
+  turning = false;
+});
 
 /* ---------- nav: mark the section in view ---------- */
-const links = new Map([...document.querySelectorAll('.site-head a:not(.cta):not(.home)')].map((a) => [a.hash.slice(1), a]));
+const links = new Map([...document.querySelectorAll('.site-head a:not(.cta)')].map((a) => [a.hash.slice(1), a]));
 const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
   const a = links.get(en.target.id);
   if (en.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');

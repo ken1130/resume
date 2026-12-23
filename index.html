@@ -22,7 +22,6 @@
 
 <header class="site-head">
   <nav aria-label="頁面導覽">
-    <a class="home" href="#top">李仁凱</a>
     <a href="#projects">專案</a>
     <a href="#experience">經歷</a>
     <a href="#skills">技能</a>
@@ -33,22 +32,24 @@
 
 <main id="main">
   <section class="hero" id="top" aria-labelledby="name">
+    <h1 id="name">李仁凱</h1>
+    <button class="coin" id="coin" type="button" aria-label="把硬幣翻面"><span class="turn"><img src="assets/photo.jpg" alt="李仁凱抱著一隻小狗" width="480" height="480"><span class="face" aria-hidden="true">元</span></span></button>
     <div class="hero-text">
-      <h1 id="name">李仁凱</h1>
       <p class="statement">後端工程師，六年經驗。專門處理不能出錯的地方：金流、發票、訂閱扣款，還有每天自動跑的排程。</p>
-      <p class="facts">現職全富數位，人在台中。主力 PHP 8、Laravel、MySQL、Redis。</p>
+      <p class="facts">現職全富數位，人在台中。主力 PHP&nbsp;8、Laravel、MySQL、Redis。</p>
       <p class="actions"><a class="btn solid" href="mailto:kennyalien888@gmail.com">寄信給我</a><a class="btn" href="#experience">直接看經歷</a></p>
     </div>
-    <button class="coin" id="coin" type="button" aria-label="把硬幣翻面"><span class="turn"><img src="assets/photo.jpg" alt="李仁凱抱著一隻小狗" width="480" height="480"><span class="face" aria-hidden="true">元</span></span></button>
   </section>
 
   <section class="wrap" id="projects" aria-labelledby="projects-title">
     <h2 id="projects-title">近期專案</h2>
     <article class="project" id="payment-service" aria-labelledby="payment-service-title">
+      <header>
+        <h3 id="payment-service-title">金流微服務</h3>
+        <p class="when">2025 年 12 月上線至今，由我獨立設計、開發、上線和維運</p>
+      </header>
       <div class="picture" aria-hidden="true"><canvas data-scene="payment"></canvas></div>
       <div class="project-text">
-          <h3 id="payment-service-title">金流微服務</h3>
-          <p class="when">2025 年 12 月上線至今，由我獨立設計、開發、上線和維運</p>
           <p>把綠界的一次性付款、定期定額和電子發票包成同一套 API 和 Webhook。公司多個產品線共用，不用各自串金流。</p>
         <ul class="solved">
           <li>
@@ -69,10 +70,12 @@
       </div>
     </article>
     <article class="project" id="sports-predict" aria-labelledby="sports-predict-title">
+      <header>
+        <h3 id="sports-predict-title">運動賽事<wbr>預測平台</h3>
+        <p class="when">2025 年 1 月至 2026 年 6 月，負責整個後端</p>
+      </header>
       <div class="picture" aria-hidden="true"><canvas data-scene="sports"></canvas></div>
       <div class="project-text">
-          <h3 id="sports-predict-title">運動賽事<wbr>預測平台</h3>
-          <p class="when">2025 年 1 月至 2026 年 6 月，負責整個後端</p>
           <p>MLB、NBA、NFL、NHL 和足球的賽事預測平台：爬蟲資料同步、AI 推薦、預測單買賣、訂閱金流、排行榜和即時比分推播。後端有 260 多條 API 路由、65 個排程任務。</p>
         <ul class="solved">
           <li>
@@ -93,10 +96,12 @@
       </div>
     </article>
     <article class="project" id="game-template" aria-labelledby="game-template-title">
+      <header>
+        <h3 id="game-template-title">HTML 遊戲上架 iOS 和 Android</h3>
+        <p class="when">2026 年 8 月至 10 月，負責架構、後端、App&nbsp;外殼和出版自動化</p>
+      </header>
       <div class="picture" aria-hidden="true"><canvas data-scene="game"></canvas></div>
       <div class="project-text">
-          <h3 id="game-template-title">HTML 遊戲上架 iOS 和 Android</h3>
-          <p class="when">2026 年 8 月至 10 月，負責架構、後端、App 外殼和出版自動化</p>
           <p>創意部用 AI 做出 HTML 小遊戲，我接上共用後端，包成 iOS 和 Android App。5 款遊戲共用同一個後端，第一款「方塊對決」已在兩個商店上架，並更新到 1.1 版。</p>
         <ul class="solved">
           <li>
@@ -165,11 +170,11 @@
 
     <section class="wrap" id="skills" aria-labelledby="skills-title">
       <h2 id="skills-title">技能與作品</h2>
-      <p class="daily"><span>每天在用</span>PHP 8、Laravel、MySQL、Redis、Queue／Scheduler、Docker、Git</p>
+      <p class="daily"><span>每天在用</span>PHP&nbsp;8、Laravel、MySQL、Redis、Queue／Scheduler、Docker、Git</p>
       <div class="two">
         <dl class="skillset">
-          <div><dt>後端</dt><dd>WebSocket（Reverb）、JWT、MariaDB、MS SQL、Python、CakePHP、Slim</dd></div>
-          <div><dt>串接過</dt><dd>綠界、藍新、LINE Pay、電子發票、Google／LINE／Facebook／Apple 登入、LINE Bot、Google Ads API、RevenueCat</dd></div>
+          <div><dt>後端</dt><dd>WebSocket（Reverb）、JWT、MariaDB、MS&nbsp;SQL、Python、CakePHP、Slim</dd></div>
+          <div><dt>串接過</dt><dd>綠界、藍新、LINE&nbsp;Pay、電子發票、Google／LINE／Facebook／Apple 登入、LINE&nbsp;Bot、Google&nbsp;Ads&nbsp;API、RevenueCat</dd></div>
           <div><dt>工具與流程</dt><dd>GitLab CI、Swagger、Postman、PHPUnit</dd></div>
           <div><dt>AI 協作開發</dt><dd>Claude Code、多 agent 分工審查、Playwright 端對端測試、RWD 檢查</dd></div>
           <div><dt>前端與 App</dt><dd>JavaScript、Vue、jQuery、Bootstrap、Capacitor、Flutter</dd></div>
